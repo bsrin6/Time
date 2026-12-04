@@ -33,7 +33,7 @@ body {
 }
 
 .background-frame.move-enabled {
-  pointer-events: auto;
+  pointer-events: none;
   cursor: grab;
   touch-action: none;
 }
@@ -64,31 +64,55 @@ body {
   pointer-events: none;
 }
 
-.time-row {
-  display: flex;
+.clock-group {
   position: fixed;
   top: var(--clock-y, 50%);
   left: var(--clock-x, 50%);
-  width: max-content;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(4px, 0.65vw, 12px);
+  display: grid;
+  justify-items: center;
   transform: translate(-50%, -50%);
   color: var(--clock-color);
   font-family: var(--clock-font, "Helvetica Neue", Arial, sans-serif);
-  font-variant-numeric: tabular-nums lining-nums;
   pointer-events: none;
   user-select: none;
 }
 
-.time-row.move-enabled {
+.clock-group.move-enabled {
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
 }
 
-.time-row.move-enabled.dragging {
+.clock-group.move-enabled .time-row,
+.clock-group.move-enabled .date-display {
+  pointer-events: auto;
+}
+
+.clock-group.move-enabled.dragging {
   cursor: grabbing;
+}
+
+.date-display {
+  margin-bottom: clamp(14px, 2vw, 28px);
+  color: inherit;
+  font-size: clamp(12px, calc(var(--clock-size) * 0.2), 30px);
+  font-weight: var(--clock-weight);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.time-row {
+  display: flex;
+  width: max-content;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 0.65vw, 12px);
+  color: var(--clock-color);
+  font-family: var(--clock-font, "Helvetica Neue", Arial, sans-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  pointer-events: none;
+  user-select: none;
 }
 
 .time-unit {
@@ -376,7 +400,8 @@ body {
 html:fullscreen .settings-toggle,
 html:fullscreen .fullscreen,
 html:fullscreen .settings-panel,
-html:fullscreen .label {
+html:fullscreen .label,
+html:fullscreen .date-display {
   display: none;
 }
 

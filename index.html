@@ -12,20 +12,23 @@
       <img class="background-image-preview" id="background-image-preview" alt="" />
     </div>
     <main class="clock" aria-label="Current local time">
-      <div class="time-row" role="timer" aria-live="off">
-        <div class="time-unit">
-          <span class="number" id="hours">00</span>
-          <span class="label">HRS</span>
-        </div>
-        <span class="separator">:</span>
-        <div class="time-unit">
-          <span class="number" id="minutes">00</span>
-          <span class="label">MIN</span>
-        </div>
-        <span class="separator">:</span>
-        <div class="time-unit">
-          <span class="number" id="seconds">00</span>
-          <span class="label">SEC</span>
+      <div class="clock-group" id="clock-group">
+        <div class="date-display" id="clock-date"></div>
+        <div class="time-row" role="timer" aria-live="off">
+          <div class="time-unit">
+            <span class="number" id="hours">00</span>
+            <span class="label">HRS</span>
+          </div>
+          <span class="separator">:</span>
+          <div class="time-unit">
+            <span class="number" id="minutes">00</span>
+            <span class="label">MIN</span>
+          </div>
+          <span class="separator">:</span>
+          <div class="time-unit">
+            <span class="number" id="seconds">00</span>
+            <span class="label">SEC</span>
+          </div>
         </div>
       </div>
       <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open clock settings" aria-expanded="false">
@@ -135,6 +138,6 @@
         <button class="reset-settings" id="reset-settings" type="button">Reset to defaults</button>
       </aside>
     </main>
-    <script src="./script.js?v=9"></script>
+    <script src="./script.js?v=11"></script>
   </body>
 </html>

@@ -1,7 +1,8 @@
 const hours = document.getElementById("hours");
 const minutes = document.getElementById("minutes");
 const seconds = document.getElementById("seconds");
-const timeRow = document.querySelector(".time-row");
+const clockGroup = document.getElementById("clock-group");
+const currentDate = document.getElementById("clock-date");
 const fullscreenButton = document.getElementById("fullscreen");
 const settingsToggle = document.getElementById("settings-toggle");
 const settingsPanel = document.getElementById("settings-panel");
@@ -228,7 +229,7 @@ function openSettings(open) {
 }
 
 function applyClockPosition() {
-  const rect = timeRow.getBoundingClientRect();
+  const rect = clockGroup.getBoundingClientRect();
   const viewportWidth = Math.max(window.innerWidth, 1);
   const viewportHeight = Math.max(window.innerHeight, 1);
   const halfWidthPercent = (rect.width / 2 / viewportWidth) * 100;
@@ -245,7 +246,7 @@ function applyClockPosition() {
 }
 
 function setClockPosition(x, y) {
-  const rect = timeRow.getBoundingClientRect();
+  const rect = clockGroup.getBoundingClientRect();
   const halfWidthPercent = (rect.width / 2 / Math.max(window.innerWidth, 1)) * 100;
   const halfHeightPercent = (rect.height / 2 / Math.max(window.innerHeight, 1)) * 100;
   const minX = Math.min(50, halfWidthPercent);
@@ -261,23 +262,23 @@ function setClockPosition(x, y) {
 
 function setTimeMoveMode(enabled) {
   if (enabled) setImageMoveMode(false);
-  timeRow.classList.toggle("move-enabled", enabled);
+  clockGroup.classList.toggle("move-enabled", enabled);
   moveTimeToggle.setAttribute("aria-pressed", String(enabled));
   moveTimeToggle.textContent = enabled ? "Done moving" : "Move time";
   moveTimeHint.hidden = !enabled;
   if (!enabled && timeDrag) {
     timeDrag = null;
-    timeRow.classList.remove("dragging");
+    clockGroup.classList.remove("dragging");
     saveSettings();
   }
 }
 
 moveTimeToggle.addEventListener("click", () => {
-  setTimeMoveMode(!timeRow.classList.contains("move-enabled"));
+  setTimeMoveMode(!clockGroup.classList.contains("move-enabled"));
 });
 
-timeRow.addEventListener("pointerdown", (event) => {
-  if (!timeRow.classList.contains("move-enabled")) return;
+clockGroup.addEventListener("pointerdown", (event) => {
+  if (!clockGroup.classList.contains("move-enabled")) return;
 
   timeDrag = {
     pointerId: event.pointerId,
@@ -286,12 +287,12 @@ timeRow.addEventListener("pointerdown", (event) => {
     positionX: Number(settings.clockPositionX),
     positionY: Number(settings.clockPositionY),
   };
-  timeRow.setPointerCapture(event.pointerId);
-  timeRow.classList.add("dragging");
+  clockGroup.setPointerCapture(event.pointerId);
+  clockGroup.classList.add("dragging");
   event.preventDefault();
 });
 
-timeRow.addEventListener("pointermove", (event) => {
+clockGroup.addEventListener("pointermove", (event) => {
   if (!timeDrag || timeDrag.pointerId !== event.pointerId) return;
 
   setClockPosition(
@@ -303,12 +304,12 @@ timeRow.addEventListener("pointermove", (event) => {
 function finishTimeDrag(event) {
   if (!timeDrag || timeDrag.pointerId !== event.pointerId) return;
   timeDrag = null;
-  timeRow.classList.remove("dragging");
+  clockGroup.classList.remove("dragging");
   saveSettings();
 }
 
-timeRow.addEventListener("pointerup", finishTimeDrag);
-timeRow.addEventListener("pointercancel", finishTimeDrag);
+clockGroup.addEventListener("pointerup", finishTimeDrag);
+clockGroup.addEventListener("pointercancel", finishTimeDrag);
 
 settingsToggle.addEventListener("click", () => {
   openSettings(!settingsPanel.classList.contains("open"));
@@ -505,7 +506,18 @@ window.addEventListener("resize", () => {
 
 function updateClock() {
   const now = new Date();
+  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
 
+  if (currentDate.dataset.dateKey !== dateKey) {
+    currentDate.dataset.dateKey = dateKey;
+    currentDate.textContent = now.toLocaleDateString(undefined, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+    applyClockPosition();
+  }
   hours.textContent = pad(now.getHours(), 2);
   minutes.textContent = pad(now.getMinutes(), 2);
   seconds.textContent = pad(now.getSeconds(), 2);
