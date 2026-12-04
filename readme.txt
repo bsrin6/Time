@@ -2,7 +2,12 @@ Precision Clock
 
 A responsive local clock showing hours, minutes, and seconds. Use the settings
 button to customize the font family, weight, size, and color or upload a
-background image. Fullscreen mode hides the controls and unit labels.
+background image. Adjust the image orientation, fit, zoom, and crop position.
+Drag the image to move its crop and the time text to reposition it. Fullscreen
+mode hides the controls and unit labels.
+
+HEIC/HEIF images are converted to JPEG in the browser using heic2any 0.0.4,
+loaded from jsDelivr only when needed. The image itself stays on the device.
 
 The page requests a screen wake lock in browsers that support it. Wake locks
 depend on browser, device, and page visibility and are not available everywhere.

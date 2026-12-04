@@ -18,29 +18,77 @@ body {
   margin: 0;
   overflow: hidden;
   background-color: #050505;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+}
+
+.background-frame {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-frame[hidden] {
+  display: none;
+}
+
+.background-frame.move-enabled {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.background-frame.move-enabled.dragging {
+  cursor: grabbing;
+}
+
+.background-image-preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  max-height: none;
+  object-position: var(--image-position-x, 50%) var(--image-position-y, 50%);
+  object-fit: var(--image-fit, cover);
+  transform: translate(-50%, -50%) scale(var(--image-zoom, 1));
+  transform-origin: center;
 }
 
 .clock {
   position: relative;
+  z-index: 1;
   display: grid;
   min-height: 100%;
   place-items: center;
   padding: clamp(18px, 4vw, 64px);
+  pointer-events: none;
 }
 
 .time-row {
   display: flex;
-  width: min(94vw, 1500px);
+  position: fixed;
+  top: var(--clock-y, 50%);
+  left: var(--clock-x, 50%);
+  width: max-content;
   align-items: flex-end;
   justify-content: center;
   gap: clamp(4px, 0.65vw, 12px);
+  transform: translate(-50%, -50%);
   color: var(--clock-color);
   font-family: var(--clock-font, "Helvetica Neue", Arial, sans-serif);
   font-variant-numeric: tabular-nums lining-nums;
+  pointer-events: none;
   user-select: none;
+}
+
+.time-row.move-enabled {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.time-row.move-enabled.dragging {
+  cursor: grabbing;
 }
 
 .time-unit {
@@ -93,6 +141,7 @@ body {
   color: #777772;
   cursor: pointer;
   transition: opacity 180ms ease, color 180ms ease, border-color 180ms ease, background 180ms ease;
+  pointer-events: auto;
 }
 
 .settings-toggle {
@@ -134,6 +183,7 @@ body {
   transform: translateX(105%);
   transition: transform 220ms ease;
   backdrop-filter: blur(18px);
+  pointer-events: auto;
 }
 
 .settings-panel.open {
@@ -211,7 +261,55 @@ body {
 
 .setting input[type="range"] {
   width: 100%;
+  min-height: 44px;
   accent-color: #f7f7f4;
+}
+
+.image-adjustments {
+  padding-top: 6px;
+}
+
+.move-image-toggle {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #171717;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.move-image-toggle[aria-pressed="true"] {
+  border-color: #777;
+  background: #252525;
+  color: #fff;
+}
+
+.move-image-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.move-image-hint {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.image-status {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.image-status.error {
+  color: #ff9a9a;
+}
+
+.image-adjustments[hidden] {
+  display: none;
 }
 
 .color-control {
@@ -288,7 +386,6 @@ html:fullscreen .clock {
 
 @media (max-width: 720px) {
   .time-row {
-    width: 96vw;
     gap: 2px;
   }
 
@@ -307,10 +404,6 @@ html:fullscreen .clock {
 }
 
 @media (max-width: 420px) {
-  .time-row {
-    width: 98vw;
-  }
-
   .number {
     font-size: clamp(22px, 8.8vw, var(--clock-size));
   }

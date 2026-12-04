@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050505" />
     <title>Precision Clock</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
   </head>
   <body>
+    <div class="background-frame" id="background-frame" aria-hidden="true" hidden>
+      <img class="background-image-preview" id="background-image-preview" alt="" />
+    </div>
     <main class="clock" aria-label="Current local time">
       <div class="time-row" role="timer" aria-live="off">
         <div class="time-unit">
@@ -78,13 +81,60 @@
           </div>
         </div>
         <div class="setting">
+          <label>Time position</label>
+          <button class="move-image-toggle" id="move-time-toggle" type="button" aria-pressed="false">Move time</button>
+          <p class="move-image-hint" id="move-time-hint" hidden>Drag the time text to move it. Select Done moving when finished.</p>
+        </div>
+        <div class="setting">
           <label for="background-image">Background image</label>
           <input id="background-image" type="file" accept="image/*" />
+          <p class="image-status" id="image-status" role="status" aria-live="polite" hidden></p>
+          <div class="image-adjustments" id="image-adjustments" hidden>
+            <div class="setting">
+              <label for="background-orientation">Image orientation</label>
+              <select id="background-orientation">
+                <option value="screen">Match screen</option>
+                <option value="landscape">Landscape</option>
+                <option value="portrait">Portrait</option>
+                <option value="square">Square</option>
+              </select>
+            </div>
+            <div class="setting">
+              <label for="background-fit">Image fit</label>
+              <select id="background-fit">
+                <option value="cover">Fill frame (crop)</option>
+                <option value="contain">Show full image</option>
+              </select>
+            </div>
+            <div class="setting">
+              <div class="setting-row">
+                <label for="background-zoom">Zoom</label>
+                <output id="background-zoom-output" for="background-zoom">100%</output>
+              </div>
+              <input id="background-zoom" type="range" min="100" max="250" value="100" />
+            </div>
+            <div class="setting">
+              <div class="setting-row">
+                <label for="background-position-x">Horizontal crop</label>
+                <output id="background-position-x-output" for="background-position-x">50%</output>
+              </div>
+              <input id="background-position-x" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="setting">
+              <div class="setting-row">
+                <label for="background-position-y">Vertical crop</label>
+                <output id="background-position-y-output" for="background-position-y">50%</output>
+              </div>
+              <input id="background-position-y" type="range" min="0" max="100" value="50" />
+            </div>
+            <button class="move-image-toggle" id="move-image-toggle" type="button" aria-pressed="false">Move image</button>
+            <p class="move-image-hint" id="move-image-hint" hidden>Drag the image to reposition it. Select Done moving when finished.</p>
+          </div>
           <button class="remove-background" id="remove-background" type="button">Remove background image</button>
         </div>
         <button class="reset-settings" id="reset-settings" type="button">Reset to defaults</button>
       </aside>
     </main>
-    <script src="./script.js"></script>
+    <script src="./script.js?v=9"></script>
   </body>
 </html>
