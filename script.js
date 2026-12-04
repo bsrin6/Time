@@ -1,8 +1,10 @@
 const hours = document.getElementById("hours");
 const minutes = document.getElementById("minutes");
 const seconds = document.getElementById("seconds");
+const period = document.getElementById("period");
 const clockGroup = document.getElementById("clock-group");
 const currentDate = document.getElementById("clock-date");
+const timeFormatToggle = document.getElementById("time-format-toggle");
 const fullscreenButton = document.getElementById("fullscreen");
 const settingsToggle = document.getElementById("settings-toggle");
 const settingsPanel = document.getElementById("settings-panel");
@@ -48,6 +50,7 @@ const defaults = {
   fontWeight: "300",
   fontSize: "132",
   fontColor: "#f7f7f4",
+  timeFormat: "24",
   shadowColor: "#ffffff",
   shadowOpacity: "24",
   shadowBlur: "24",
@@ -69,6 +72,7 @@ try {
 } catch {
   settings = { ...defaults };
 }
+settings.timeFormat = settings.timeFormat === "12" ? "12" : "24";
 
 const pad = (value, length) => String(value).padStart(length, "0");
 
@@ -82,8 +86,17 @@ function applySettings() {
   document.documentElement.style.setProperty("--clock-size", `${settings.fontSize}px`);
   document.documentElement.style.setProperty("--clock-color", settings.fontColor);
   applyTextShadow();
-  applyClockPosition();
   applyBackgroundSettings();
+
+  const isTwelveHour = settings.timeFormat === "12";
+  period.hidden = !isTwelveHour;
+  timeFormatToggle.textContent = isTwelveHour ? "12H" : "24H";
+  timeFormatToggle.setAttribute("aria-pressed", String(!isTwelveHour));
+  timeFormatToggle.setAttribute(
+    "aria-label",
+    `Switch to ${isTwelveHour ? "24-hour" : "12-hour"} time`,
+  );
+  applyClockPosition();
 
   fontFamily.value = settings.fontFamily;
   fontWeight.value = settings.fontWeight;
@@ -353,6 +366,12 @@ settingsToggle.addEventListener("click", () => {
   openSettings(!settingsPanel.classList.contains("open"));
 });
 
+timeFormatToggle.addEventListener("click", () => {
+  settings.timeFormat = settings.timeFormat === "24" ? "12" : "24";
+  applySettings();
+  saveSettings();
+});
+
 closeSettings.addEventListener("click", () => openSettings(false));
 
 document.addEventListener("keydown", (event) => {
@@ -559,9 +578,14 @@ function updateClock() {
     });
     applyClockPosition();
   }
-  hours.textContent = pad(now.getHours(), 2);
+  const currentHour = now.getHours();
+  hours.textContent = pad(
+    settings.timeFormat === "12" ? currentHour % 12 || 12 : currentHour,
+    2,
+  );
   minutes.textContent = pad(now.getMinutes(), 2);
   seconds.textContent = pad(now.getSeconds(), 2);
+  period.textContent = currentHour >= 12 ? "PM" : "AM";
 
   requestAnimationFrame(updateClock);
 }
