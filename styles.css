@@ -401,8 +401,7 @@ body {
 html:fullscreen .settings-toggle,
 html:fullscreen .fullscreen,
 html:fullscreen .settings-panel,
-html:fullscreen .label,
-html:fullscreen .date-display {
+html:fullscreen .label {
   display: none;
 }
 
