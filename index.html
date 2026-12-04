@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <title>Precision Clock</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="clock" aria-label="Current local time">
+      <div class="time-row" role="timer" aria-live="off">
+        <div class="time-unit">
+          <span class="number" id="hours">00</span>
+          <span class="label">HRS</span>
+        </div>
+        <span class="separator">:</span>
+        <div class="time-unit">
+          <span class="number" id="minutes">00</span>
+          <span class="label">MIN</span>
+        </div>
+        <span class="separator">:</span>
+        <div class="time-unit">
+          <span class="number" id="seconds">00</span>
+          <span class="label">SEC</span>
+        </div>
+      </div>
+      <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open clock settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 1.86-.06-.06A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 .6V19h-2.6v-.1a1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.88.34l-.06.06-1.86-1.86.06-.06A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-.6-1H7.3v-2.6h.1a1.7 1.7 0 0 0 .6-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06L9.46 6.6l.06.06A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-.6V6.3H15v.1a1.7 1.7 0 0 0 1 .6 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 .6 1h.1v2.6H20a1.7 1.7 0 0 0-.6 1Z" />
+        </svg>
+      </button>
+      <button class="fullscreen" id="fullscreen" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+        </svg>
+      </button>
+      <aside class="settings-panel" id="settings-panel" aria-label="Clock settings" aria-hidden="true">
+        <div class="settings-header">
+          <h2>Clock settings</h2>
+          <button class="close-settings" id="close-settings" type="button" aria-label="Close settings">&times;</button>
+        </div>
+        <p class="wake-lock-note">The clock asks supported browsers to keep the screen awake while this page is visible. Device and browser settings may override this.</p>
+        <div class="setting">
+          <label for="font-family">Font family</label>
+          <select id="font-family">
+            <option value="Helvetica Neue, Arial, sans-serif">Helvetica</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Courier New, monospace">Courier New</option>
+            <option value="Trebuchet MS, sans-serif">Trebuchet</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="font-weight">Font weight</label>
+          <select id="font-weight">
+            <option value="200">Thin</option>
+            <option value="300">Light</option>
+            <option value="400">Regular</option>
+            <option value="600">Semibold</option>
+            <option value="700">Bold</option>
+          </select>
+        </div>
+        <div class="setting">
+          <div class="setting-row">
+            <label for="font-size">Font size</label>
+            <output id="font-size-output" for="font-size">132 px</output>
+          </div>
+          <input id="font-size" type="range" min="64" max="180" value="132" />
+        </div>
+        <div class="setting">
+          <label for="font-color">Font color</label>
+          <div class="color-control">
+            <input id="font-color" type="color" value="#f7f7f4" />
+            <input id="font-color-text" type="text" value="#f7f7f4" maxlength="7" aria-label="Font color hex" />
+          </div>
+        </div>
+        <div class="setting">
+          <label for="background-image">Background image</label>
+          <input id="background-image" type="file" accept="image/*" />
+          <button class="remove-background" id="remove-background" type="button">Remove background image</button>
+        </div>
+        <button class="reset-settings" id="reset-settings" type="button">Reset to defaults</button>
+      </aside>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
