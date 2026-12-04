@@ -13,6 +13,11 @@ const fontSize = document.getElementById("font-size");
 const fontSizeOutput = document.getElementById("font-size-output");
 const fontColor = document.getElementById("font-color");
 const fontColorText = document.getElementById("font-color-text");
+const shadowColor = document.getElementById("shadow-color");
+const shadowOpacity = document.getElementById("shadow-opacity");
+const shadowOpacityOutput = document.getElementById("shadow-opacity-output");
+const shadowBlur = document.getElementById("shadow-blur");
+const shadowBlurOutput = document.getElementById("shadow-blur-output");
 const backgroundImage = document.getElementById("background-image");
 const backgroundFrame = document.getElementById("background-frame");
 const backgroundImagePreview = document.getElementById("background-image-preview");
@@ -43,6 +48,9 @@ const defaults = {
   fontWeight: "300",
   fontSize: "132",
   fontColor: "#f7f7f4",
+  shadowColor: "#ffffff",
+  shadowOpacity: "24",
+  shadowBlur: "24",
   backgroundImage: "",
   backgroundOrientation: "screen",
   backgroundFit: "cover",
@@ -73,6 +81,7 @@ function applySettings() {
   document.documentElement.style.setProperty("--clock-weight", settings.fontWeight);
   document.documentElement.style.setProperty("--clock-size", `${settings.fontSize}px`);
   document.documentElement.style.setProperty("--clock-color", settings.fontColor);
+  applyTextShadow();
   applyClockPosition();
   applyBackgroundSettings();
 
@@ -82,6 +91,11 @@ function applySettings() {
   fontSizeOutput.textContent = `${settings.fontSize} px`;
   fontColor.value = settings.fontColor;
   fontColorText.value = settings.fontColor;
+  shadowColor.value = settings.shadowColor;
+  shadowOpacity.value = settings.shadowOpacity;
+  shadowOpacityOutput.textContent = `${settings.shadowOpacity}%`;
+  shadowBlur.value = settings.shadowBlur;
+  shadowBlurOutput.textContent = `${settings.shadowBlur} px`;
   backgroundOrientation.value = settings.backgroundOrientation;
   backgroundFit.value = settings.backgroundFit;
   backgroundZoom.value = settings.backgroundZoom;
@@ -221,6 +235,30 @@ function setFontColor(value) {
   saveSettings();
 }
 
+function applyTextShadow() {
+  const channels = settings.shadowColor.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!channels) return;
+
+  const [red, green, blue] = channels.slice(1).map((channel) => Number.parseInt(channel, 16));
+  const opacity = Math.min(100, Math.max(0, Number(settings.shadowOpacity))) / 100;
+  const blur = Math.min(80, Math.max(0, Number(settings.shadowBlur)));
+  document.documentElement.style.setProperty(
+    "--clock-shadow-color",
+    `rgba(${red}, ${green}, ${blue}, ${opacity})`,
+  );
+  document.documentElement.style.setProperty("--clock-shadow-blur", `${blur}px`);
+}
+
+function updateTextShadow() {
+  settings.shadowColor = shadowColor.value;
+  settings.shadowOpacity = shadowOpacity.value;
+  settings.shadowBlur = shadowBlur.value;
+  shadowOpacityOutput.textContent = `${settings.shadowOpacity}%`;
+  shadowBlurOutput.textContent = `${settings.shadowBlur} px`;
+  applyTextShadow();
+  saveSettings();
+}
+
 function openSettings(open) {
   settingsPanel.classList.toggle("open", open);
   settingsPanel.setAttribute("aria-hidden", String(!open));
@@ -345,6 +383,9 @@ fontSize.addEventListener("input", () => {
 
 fontColor.addEventListener("input", () => setFontColor(fontColor.value));
 fontColorText.addEventListener("change", () => setFontColor(fontColorText.value));
+shadowColor.addEventListener("input", updateTextShadow);
+shadowOpacity.addEventListener("input", updateTextShadow);
+shadowBlur.addEventListener("input", updateTextShadow);
 
 backgroundImage.addEventListener("change", () => {
   const file = backgroundImage.files?.[0];

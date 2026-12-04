@@ -33,7 +33,7 @@ body {
 }
 
 .background-frame.move-enabled {
-  pointer-events: none;
+  pointer-events: auto;
   cursor: grab;
   touch-action: none;
 }
@@ -96,7 +96,6 @@ body {
   margin-bottom: clamp(14px, 2vw, 28px);
   color: inherit;
   font-size: clamp(12px, calc(var(--clock-size) * 0.2), 30px);
-  font-weight: var(--clock-weight);
   letter-spacing: 0.02em;
   line-height: 1;
   white-space: nowrap;
@@ -122,11 +121,13 @@ body {
 }
 
 .number,
-.separator {
+.separator,
+.label,
+.date-display {
   font-weight: var(--clock-weight);
   letter-spacing: -0.055em;
   line-height: 0.82;
-  text-shadow: 0 0 28px rgb(255 255 255 / 0.04);
+  text-shadow: 0 0 var(--clock-shadow-blur, 24px) var(--clock-shadow-color, rgb(255 255 255 / 0.24));
 }
 
 .number {

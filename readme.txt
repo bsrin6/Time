@@ -3,8 +3,8 @@ Precision Clock
 A responsive local clock showing the date above hours, minutes, and seconds.
 The date shares the time's font family and color, scales with its font size,
 and moves with the time. Use the settings
-button to customize the font family, weight, size, and color or upload a
-background image. Adjust the image orientation, fit, zoom, and crop position.
+button to customize the font family, weight, size, color, and text shadow or
+upload a background image. Adjust the image orientation, fit, zoom, and crop position.
 Drag the image to move its crop and the time text to reposition it. Fullscreen
 mode hides the controls and unit labels.
 

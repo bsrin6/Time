@@ -84,6 +84,24 @@
           </div>
         </div>
         <div class="setting">
+          <label for="shadow-color">Text shadow color</label>
+          <input id="shadow-color" type="color" value="#ffffff" />
+        </div>
+        <div class="setting">
+          <div class="setting-row">
+            <label for="shadow-opacity">Shadow opacity</label>
+            <output id="shadow-opacity-output" for="shadow-opacity">24%</output>
+          </div>
+          <input id="shadow-opacity" type="range" min="0" max="100" value="24" />
+        </div>
+        <div class="setting">
+          <div class="setting-row">
+            <label for="shadow-blur">Shadow fade / blur</label>
+            <output id="shadow-blur-output" for="shadow-blur">24 px</output>
+          </div>
+          <input id="shadow-blur" type="range" min="0" max="80" value="24" />
+        </div>
+        <div class="setting">
           <label>Time position</label>
           <button class="move-image-toggle" id="move-time-toggle" type="button" aria-pressed="false">Move time</button>
           <p class="move-image-hint" id="move-time-hint" hidden>Drag the time text to move it. Select Done moving when finished.</p>
@@ -138,6 +156,6 @@
         <button class="reset-settings" id="reset-settings" type="button">Reset to defaults</button>
       </aside>
     </main>
-    <script src="./script.js?v=11"></script>
+    <script src="./script.js?v=12"></script>
   </body>
 </html>
